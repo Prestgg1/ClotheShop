@@ -1,5 +1,10 @@
 
 
+using App.BL.Services.Concretes;
+using App.BL.Services.Interfaces;
+using App.Core.Entities;
+using App.DAL.Repostories.Concretes;
+using App.DAL.Repostories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace App.API
@@ -11,6 +16,12 @@ namespace App.API
 
             var builder = WebApplication.CreateBuilder(args);
             builder.Services.AddDbContext<AppDbContext>(opt => opt.UseSqlServer(builder.Configuration.GetConnectionString("HP")));
+            builder.Services.AddScoped<IRepostory<Product> , Repostory<Product>>();
+            builder.Services.AddScoped<IProductService , ProductService>();
+            builder.Services.AddScoped<IRepostory<Order>, Repostory<Order>>();
+            builder.Services.AddScoped<IOrderService, OrderService>();
+            builder.Services.AddScoped<IRepostory<Category>, Repostory<Category>>();
+            builder.Services.AddScoped<ICategoryService , CategoryService>();
 
             // Add services to the container.
 

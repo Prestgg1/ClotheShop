@@ -22,27 +22,27 @@ namespace App.DAL.Repostories.Concretes
 
         public void Delete(T entity)
         {
-            throw new NotImplementedException();
+           _context?.Set<T>().Remove(entity);
         }
 
         public IQueryable<T> GetAll()
         {
-            throw new NotImplementedException();
+            return _context.Set<T>().AsQueryable();
         }
 
-        public T GetById(Guid id)
+        public T? GetById(Guid id)
         {
-            throw new NotImplementedException();
+            return _context.Set<T>().Find(id);
         }
 
         public void Save()
         {
-            throw new NotImplementedException();
+            _context.SaveChanges();
         }
 
         public void Update(Guid id, T entity)
         {
-            throw new NotImplementedException();
+      _context.Set<T>().Update(entity);   
         }
     }
 }

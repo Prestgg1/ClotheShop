@@ -139,7 +139,7 @@ namespace App.DAL.Migrations
             modelBuilder.Entity("App.Core.Entities.Order", b =>
                 {
                     b.HasOne("App.Core.Entities.Product", null)
-                        .WithMany("Order")
+                        .WithMany("Orders")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -148,7 +148,7 @@ namespace App.DAL.Migrations
             modelBuilder.Entity("App.Core.Entities.Product", b =>
                 {
                     b.HasOne("App.Core.Entities.Category", null)
-                        .WithMany("Product")
+                        .WithMany("Products")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -156,12 +156,12 @@ namespace App.DAL.Migrations
 
             modelBuilder.Entity("App.Core.Entities.Category", b =>
                 {
-                    b.Navigation("Product");
+                    b.Navigation("Products");
                 });
 
             modelBuilder.Entity("App.Core.Entities.Product", b =>
                 {
-                    b.Navigation("Order");
+                    b.Navigation("Orders");
                 });
 #pragma warning restore 612, 618
         }

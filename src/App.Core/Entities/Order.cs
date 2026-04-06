@@ -9,7 +9,8 @@ namespace App.Core.Entities;
 
 public class Order:AuditableEntity
 {
-    public Guid ProductId {  get; set; }
+
     public int Count {  get; set; }
+    public Guid ProductId { get; set; }
 
 }
