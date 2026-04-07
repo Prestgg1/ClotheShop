@@ -388,7 +388,8 @@
           },
           "createById": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "nullable": true
           },
           "updateOn": {
             "type": "string",
@@ -397,7 +398,8 @@
           },
           "updateById": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "nullable": true
           },
           "isDeleted": {
             "type": "boolean"
@@ -407,13 +409,6 @@
           },
           "name": {
             "type": "string",
-            "nullable": true
-          },
-          "products": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Product"
-            },
             "nullable": true
           }
         },
@@ -433,7 +428,8 @@
           },
           "createById": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "nullable": true
           },
           "updateOn": {
             "type": "string",
@@ -442,7 +438,8 @@
           },
           "updateById": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "nullable": true
           },
           "isDeleted": {
             "type": "boolean"
@@ -453,10 +450,6 @@
           "count": {
             "type": "integer",
             "format": "int32"
-          },
-          "productId": {
-            "type": "string",
-            "format": "uuid"
           }
         },
         "additionalProperties": false
@@ -475,7 +468,8 @@
           },
           "createById": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "nullable": true
           },
           "updateOn": {
             "type": "string",
@@ -484,7 +478,8 @@
           },
           "updateById": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "nullable": true
           },
           "isDeleted": {
             "type": "boolean"
@@ -503,10 +498,6 @@
           "about": {
             "type": "string",
             "nullable": true
-          },
-          "categoryId": {
-            "type": "string",
-            "format": "uuid"
           }
         },
         "additionalProperties": false

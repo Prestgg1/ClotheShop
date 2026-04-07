@@ -31,13 +31,13 @@ namespace App.API.Controllers
         }
 
         [HttpPost]
-        public IActionResult Create(ProductDto product)
+        public IActionResult Create(Product product)
         {
             _productService.CreateProduct(product);
             return Ok();
         }
         [HttpPut]
-        public IActionResult Update(Guid id ,ProductDto product)
+        public IActionResult Update(Guid id ,Product product)
         {
             _productService.UpdateProduct(id, product);
             return Ok();

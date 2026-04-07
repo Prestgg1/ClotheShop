@@ -5,7 +5,7 @@
 namespace App.DAL.Migrations
 {
     /// <inheritdoc />
-    public partial class update : Migration
+    public partial class initt : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace App.DAL.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260403073707_change to product")]
-    partial class changetoproduct
+    [Migration("20260407084739_init")]
+    partial class init
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -30,7 +30,7 @@ namespace App.DAL.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("CreateById")
+                    b.Property<Guid?>("CreateById")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime?>("CreateOn")
@@ -46,7 +46,7 @@ namespace App.DAL.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid>("UpdateById")
+                    b.Property<Guid?>("UpdateById")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime?>("UpdateOn")
@@ -66,7 +66,7 @@ namespace App.DAL.Migrations
                     b.Property<int>("Count")
                         .HasColumnType("int");
 
-                    b.Property<Guid>("CreateById")
+                    b.Property<Guid?>("CreateById")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime?>("CreateOn")
@@ -78,18 +78,13 @@ namespace App.DAL.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
-                    b.Property<Guid>("ProductId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("UpdateById")
+                    b.Property<Guid?>("UpdateById")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime?>("UpdateOn")
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("ProductId");
 
                     b.ToTable("Orders");
                 });
@@ -104,10 +99,7 @@ namespace App.DAL.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid>("CategoryId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("CreateById")
+                    b.Property<Guid?>("CreateById")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime?>("CreateOn")
@@ -126,7 +118,7 @@ namespace App.DAL.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid>("UpdateById")
+                    b.Property<Guid?>("UpdateById")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime?>("UpdateOn")
@@ -134,37 +126,7 @@ namespace App.DAL.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CategoryId");
-
                     b.ToTable("Products");
-                });
-
-            modelBuilder.Entity("App.Core.Entities.Order", b =>
-                {
-                    b.HasOne("App.Core.Entities.Product", null)
-                        .WithMany("Order")
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("App.Core.Entities.Product", b =>
-                {
-                    b.HasOne("App.Core.Entities.Category", null)
-                        .WithMany("Product")
-                        .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("App.Core.Entities.Category", b =>
-                {
-                    b.Navigation("Product");
-                });
-
-            modelBuilder.Entity("App.Core.Entities.Product", b =>
-                {
-                    b.Navigation("Order");
                 });
 #pragma warning restore 612, 618
         }

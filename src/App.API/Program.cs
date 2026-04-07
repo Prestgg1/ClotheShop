@@ -19,7 +19,7 @@ namespace App.API
             builder.Services.AddScoped<IRepostory<Product> , Repostory<Product>>();
             builder.Services.AddScoped<IProductService , ProductService>();
             builder.Services.AddScoped<IRepostory<Order>, Repostory<Order>>();
-            builder.Services.AddScoped<IOrderService, OrderService>();
+            builder.Services.AddScoped<IOrderService, OrderService>();  
             builder.Services.AddScoped<IRepostory<Category>, Repostory<Category>>();
             builder.Services.AddScoped<ICategoryService , CategoryService>();
 

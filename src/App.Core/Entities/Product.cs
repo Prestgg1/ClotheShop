@@ -12,6 +12,7 @@ public class Product : AuditableEntity
     public string Titke {  get; set; }
     public double Price {  get; set; }
     public string About { get; set; }
-    public Guid CategoryId {  get; set; }
+
+   
    
 }

@@ -13,12 +13,12 @@ namespace App.BL.Services.Concretes
 {
     public class ProductService : IProductService
     {
-        private readonly IRepostory<ProductDto> _repostory;
-        public ProductService(IRepostory<ProductDto> repostory)
+        private readonly IRepostory<Product> _repostory;
+        public ProductService(IRepostory<Product> repostory)
         {
             _repostory= repostory;
         }
-        public void CreateProduct(ProductDto productdto)
+        public void CreateProduct(Product productdto)
         {
             _repostory.Create(productdto);
             _repostory.Save();
@@ -34,17 +34,17 @@ namespace App.BL.Services.Concretes
             _repostory.Delete(model);
         }
 
-        public ProductDto GetProductById(Guid id)
+        public Product GetProductById(Guid id)
         {
             return _repostory.GetById(id);
         }
 
-        public List<ProductDto> GetProducts()
+        public List<Product> GetProducts()
         {
          return _repostory.GetAll().ToList();
         }
 
-        public void UpdateProduct(Guid id, ProductDto product)
+        public void UpdateProduct(Guid id, Product product)
         {
             var model = _repostory.GetById(id);
             if (model is null)

@@ -34,6 +34,7 @@ namespace App.API.Controllers
         [HttpPost]
         public IActionResult Create(Category category)
         {
+
             _categoryService.CreateCategory(category);
             return Ok();
         }
@@ -44,11 +45,16 @@ namespace App.API.Controllers
             return Ok();
         }
 
+   
         [HttpDelete]
         public IActionResult Delete(Guid id)
         {
-            _categoryService.DeleteCategory(id);
-            return Ok();
+            
+            
+                _categoryService.DeleteCategory(id);
+                return Ok();
+            
+        
         }
     }
 }

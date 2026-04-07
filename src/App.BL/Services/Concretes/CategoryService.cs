@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using App.BL.DTOs;
 using App.BL.Services.Interfaces;
 using App.Core.Entities;
 using App.DAL.Repostories.Interfaces;
@@ -21,18 +22,20 @@ namespace App.BL.Services.Concretes
 
         public void CreateCategory(Category category)
         {
-            _repostory.Create(category);
+        _repostory.Create(category);
             _repostory.Save();
         }
 
         public void DeleteCategory(Guid id)
         {
-         var model =_repostory.GetById(id);
+         var model=_repostory.GetById(id);
             if (model is null)
             {
                 throw new Exception();
             }
             _repostory.Delete(model);
+            
+
             
         }
 

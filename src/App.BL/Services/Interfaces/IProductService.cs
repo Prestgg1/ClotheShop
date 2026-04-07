@@ -10,10 +10,10 @@ namespace App.BL.Services.Interfaces
 {
     public interface IProductService
     {
-        public List<ProductDto> GetProducts();
-        public ProductDto GetProductById(Guid id);
-        public void CreateProduct(ProductDto productdto);
-        public void UpdateProduct(Guid id,ProductDto product);
+        public List<Product> GetProducts();
+        public Product GetProductById(Guid id);
+        public void CreateProduct(Product productdto);
+        public void UpdateProduct(Guid id,Product product);
         public void DeleteProduct(Guid id);
     }
 }
