@@ -14,7 +14,7 @@ namespace App.Core.Entities.Common
         
         public string Username { get; set; } = null!;
         public string PasswordHash { get; set; } = null!;
-        public string Email { get; set; }
-        public UserRole Role { get; set; }
+        public string Email { get; set; } = null!;
+        public UserRole Role { get; set; } = UserRole.User;
     }
 }

@@ -1,8 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "2xiGBbmCDpg=",
+  "dgSpecHash": "gEuDN4k3A9Ocoy1mevhGPgfhswN3yR31b4iYf2HFP4EOYr8OZSen2D8jVON9kwmL2bxhCnkDb8DVezaXiIctDw==",
   "success": true,
-  "projectFilePath": "C:\\Users\\User\\Desktop\\ClotheShop\\src\\App.Core\\App.Core.csproj",
-  "expectedPackageFiles": [],
+  "projectFilePath": "/home/prestgg/projects/ClotheShop/src/App.Core/App.Core.csproj",
+  "expectedPackageFiles": [
+    "/home/prestgg/.nuget/packages/microsoft.aspnetcore.app.ref/8.0.25/microsoft.aspnetcore.app.ref.8.0.25.nupkg.sha512"
+  ],
   "logs": []
 }
