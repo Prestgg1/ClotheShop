@@ -6,7 +6,8 @@ using System.Threading.Tasks;
 using App.BL.DTOs;
 using App.BL.Services.Interfaces;
 using App.Core.Entities;
-using App.DAL.Repostories.Interfaces;
+using App.DAL.Repositories.Interfaces;
+
 
 namespace App.BL.Services.Concretes
 {

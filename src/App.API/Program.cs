@@ -9,7 +9,8 @@ using App.DAL.Repositories.Abstracts;
 using App.DAL.Repositories.Concretes;
 using App.BL.Services.Interfaces;
 using App.Core.Entities;
-using App.DAL.Repostories.Interfaces;
+using App.DAL.Repositories.Interfaces;
+
 
 namespace App.API
 {

@@ -5,7 +5,8 @@ using System.Text;
 using System.Threading.Tasks;
 using App.Core.Entities.Common;
 using App.DAL.Persistance;
-using App.DAL.Repostories.Interfaces;
+
+using App.DAL.Repositories.Interfaces;
 
 namespace App.DAL.Repositories.Concretes
 {
