@@ -10,4 +10,8 @@
     <ProjectReference Include="..\App.DAL\App.DAL.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\App.DAL\App.DAL.csproj" />
+  </ItemGroup>
+
 </Project>

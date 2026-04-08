@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using App.Core.Entities.Common;
+using App.Core.Entities;
 using App.DAL.Persistance;
 using App.DAL.Repositories.Abstracts;
 using Microsoft.EntityFrameworkCore;

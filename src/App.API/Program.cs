@@ -16,17 +16,27 @@ namespace App.API
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Controller-l?r
+            // Environment-based DbContext
+            var connectionString = builder.Configuration.GetConnectionString("Default");
+            
+            builder.Services.AddDbContext<AppDbContext>(options =>
+            {
+                if (builder.Environment.IsDevelopment())
+                {
+                    options.UseSqlite(connectionString); // Dev = SQLite
+                }
+                else
+                {
+                    options.UseNpgsql(connectionString); // Prod = PostgreSQL
+                }
+            });
+
+            // Controllers
             builder.Services.AddControllers();
 
-            // DbContext
-            builder.Services.AddDbContext<AppDbContext>(options =>
-                options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
-
-
+            // DI
             builder.Services.AddScoped<IUserRepository, UserRepository>();
             builder.Services.AddScoped<IUserService, UserService>();
-
 
             // JWT Authentication
             builder.Services.AddAuthentication(options =>
@@ -48,7 +58,6 @@ namespace App.API
                 };
             });
 
-            // Authorization
             builder.Services.AddAuthorization();
 
             // Swagger
@@ -57,7 +66,6 @@ namespace App.API
 
             var app = builder.Build();
 
-            // Swagger
             if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger();
@@ -65,8 +73,6 @@ namespace App.API
             }
 
             app.UseHttpsRedirection();
-
-            // ?? VAC?B: Authentication + Authorization s?ras?
             app.UseAuthentication();
             app.UseAuthorization();
 

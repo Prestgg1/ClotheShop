@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace App.Core.Entities.Common
 {
-    public  class BaseEntity
+    public class BaseEntity
     {
         public Guid Id { get; set; }
     }

@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using App.Core.Entities.Common;
+using App.Core.Entities;         // Product, Category, Order
+using App.Core.Entities.Common;  // User
+
 using Microsoft.EntityFrameworkCore;
 
 namespace App.DAL.Persistance
@@ -16,6 +18,10 @@ namespace App.DAL.Persistance
         }
 
         
-        public DbSet<User> Users { get; set; }
+         public DbSet<User> Users { get; set; } = null!;  // User entity
+        public DbSet<Product> Products { get; set; } = null!;  // Product entity
+        public DbSet<Category> Categories { get; set; } = null!; // Category entity
+        public DbSet<Order> Orders { get; set; } = null!;        
+
     }
 }

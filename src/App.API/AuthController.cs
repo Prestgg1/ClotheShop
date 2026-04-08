@@ -3,7 +3,7 @@ using App.BL.Services.Abstracts;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
-namespace App.API
+namespace App.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
