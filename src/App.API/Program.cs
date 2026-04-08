@@ -7,6 +7,9 @@ using App.BL.Services.Abstracts;
 using App.BL.Services.Concretes;
 using App.DAL.Repositories.Abstracts;
 using App.DAL.Repositories.Concretes;
+using App.BL.Services.Interfaces;
+using App.Core.Entities;
+using App.DAL.Repostories.Interfaces;
 
 namespace App.API
 {
@@ -37,6 +40,11 @@ namespace App.API
             // DI
             builder.Services.AddScoped<IUserRepository, UserRepository>();
             builder.Services.AddScoped<IUserService, UserService>();
+            builder.Services.AddScoped<IRepostory<Category>, Repostory<Category>>();
+            builder.Services.AddScoped<ICategoryService , CategoryService>();
+            builder.Services.AddScoped<IRepostory<Product>, Repostory<Product>>();
+            builder.Services.AddScoped<IProductService, ProductService>();
+
 
             // JWT Authentication
             builder.Services.AddAuthentication(options =>
