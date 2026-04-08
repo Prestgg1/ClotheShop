@@ -1,12 +1,20 @@
 {
   "Version": 1,
-  "Hash": "T1fq4rH7zPJX8w5tMN0gFHbPp2f3WpDSjDV9E0WJ3a8=",
+  "Hash": "3JJGZChSKNsMfWQMqqDPmq4ec1Th/t8oacKo6mvWkpY=",
   "Source": "App.API",
   "BasePath": "_content/App.API",
   "Mode": "Default",
   "ManifestType": "Build",
   "ReferencedProjectsConfiguration": [],
-  "DiscoveryPatterns": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "App.API\\wwwroot",
+      "Source": "App.API",
+      "ContentRoot": "C:\\Users\\User\\Desktop\\ClotheShop\\src\\App.API\\wwwroot\\",
+      "BasePath": "_content/App.API",
+      "Pattern": "**"
+    }
+  ],
   "Assets": [],
   "Endpoints": []
 }

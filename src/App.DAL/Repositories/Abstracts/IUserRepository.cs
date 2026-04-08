@@ -9,8 +9,14 @@ namespace App.DAL.Repositories.Abstracts
 {
     public interface IUserRepository
     {
-        Task<User> GetByUsernameAsync(string username);
         Task AddAsync(User user);
-        Task<bool> IsExistAsync(string username);
+        Task<User> GetByIdAsync(Guid id);
+        Task<User> GetByEmailAsync(string email);
+        Task<User> GetByUsernameAsync(string username);
+        Task<List<User>> GetAllAsync();
+        Task UpdateAsync(User user);
+        Task DeleteAsync(User user);
+        Task SaveAsync();
+        
     }
 }

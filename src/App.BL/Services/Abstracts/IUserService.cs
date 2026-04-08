@@ -12,5 +12,7 @@ namespace App.BL.Services.Abstracts
     {
         Task RegisterAsync(RegisterDto dto);
         Task<User> LoginAsync(LoginDto dto);
+        Task UpdateProfileAsync(Guid userId, UpdateProfileDto dto);
     }
 }
+

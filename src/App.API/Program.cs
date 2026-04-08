@@ -26,6 +26,7 @@ namespace App.API
 
             builder.Services.AddScoped<IUserRepository, UserRepository>();
             builder.Services.AddScoped<IUserService, UserService>();
+            builder.Services.AddScoped<IFileService, FileService>();
 
 
             // JWT Authentication
@@ -69,6 +70,8 @@ namespace App.API
             // ?? VAC?B: Authentication + Authorization s?ras?
             app.UseAuthentication();
             app.UseAuthorization();
+
+            app.UseStaticFiles();
 
             app.MapControllers();
 
