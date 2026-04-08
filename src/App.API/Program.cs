@@ -15,7 +15,16 @@ namespace App.API
         {
 
             var builder = WebApplication.CreateBuilder(args);
-            builder.Services.AddDbContext<AppDbContext>(opt => opt.UseSqlServer(builder.Configuration.GetConnectionString("HP")));
+            if (builder.Environment.IsDevelopment())
+            {
+                builder.Services.AddDbContext<AppDbContext>(opt =>
+                    opt.UseSqlite(builder.Configuration.GetConnectionString("Default")));
+            }
+            else
+            {
+                builder.Services.AddDbContext<AppDbContext>(opt =>
+                    opt.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
+            }
             builder.Services.AddScoped<IRepostory<Product> , Repostory<Product>>();
             builder.Services.AddScoped<IProductService , ProductService>();
             builder.Services.AddScoped<IRepostory<Order>, Repostory<Order>>();

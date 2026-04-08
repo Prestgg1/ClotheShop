@@ -10,10 +10,11 @@ namespace App.BL.Services.Interfaces
 {
     public interface ICategoryService
     {
-        public List<Category> GetCategories();
-        public Category GetCategoryById(Guid id);
-        public void CreateCategory(Category category);
-        public void UpdateCategory(Guid id, Category category);
+        public List<CategoryDto> GetCategories();
+        public CategoryDto GetCategoryById(Guid id);
+        public void CreateCategory(CategoryDto category);
+       
+        public void UpdateCategory(Guid id, CategoryDto category);
         public void DeleteCategory(Guid id);
     }
 }

@@ -1,4 +1,5 @@
-﻿using App.BL.Services.Interfaces;
+﻿using App.BL.DTOs;
+using App.BL.Services.Interfaces;
 using App.Core.Entities;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -32,14 +33,15 @@ namespace App.API.Controllers
         }
 
         [HttpPost]
-        public IActionResult Create(Category category)
+        public IActionResult Create(CategoryDto category)
         {
+            
 
             _categoryService.CreateCategory(category);
             return Ok();
         }
         [HttpPut]
-        public IActionResult Update(Guid id, Category category)
+        public IActionResult Update(Guid id, CategoryDto category)
         {
             _categoryService.UpdateCategory(id, category);
             return Ok();

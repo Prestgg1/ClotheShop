@@ -20,9 +20,18 @@ namespace App.BL.Services.Concretes
      
         }
 
-        public void CreateCategory(Category category)
+        public void CreateCategory(CategoryDto categoryDto)
         {
-        _repostory.Create(category);
+            var category = new Category
+            {
+                Id = Guid.NewGuid(), 
+                Name = categoryDto.Name,
+                CreateOn = DateTime.Now,
+                UpdateOn = DateTime.Now,
+                IsActive = true,
+                IsDeleted = false
+            };
+            _repostory.Create(category);
             _repostory.Save();
         }
 
@@ -39,17 +48,25 @@ namespace App.BL.Services.Concretes
             
         }
 
-        public List<Category> GetCategories()
+        public List<CategoryDto> GetCategories()
         {
-           return _repostory.GetAll().ToList();
+            var categories= _repostory.GetAll().ToList();
+              return categories.Select(c => new CategoryDto
+            {
+                Name = c.Name
+            }).ToList(); ;
         }
 
-        public Category GetCategoryById(Guid id)
+        public CategoryDto GetCategoryById(Guid id)
         {
-            return _repostory.GetById(id);
+            var category= _repostory.GetById(id);
+            return new CategoryDto
+            {
+                Name = category.Name
+            };
         }
 
-        public void UpdateCategory(Guid id, Category category)
+        public void UpdateCategory(Guid id, CategoryDto category)
         {
             var model=_repostory.GetById(id);
             if(model is null)

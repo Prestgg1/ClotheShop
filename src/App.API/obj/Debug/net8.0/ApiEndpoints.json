@@ -19,7 +19,7 @@
     "Parameters": [
       {
         "Name": "category",
-        "Type": "App.Core.Entities.Category",
+        "Type": "App.BL.DTOs.CategoryDto",
         "IsRequired": true
       }
     ],
@@ -40,7 +40,7 @@
       },
       {
         "Name": "category",
-        "Type": "App.Core.Entities.Category",
+        "Type": "App.BL.DTOs.CategoryDto",
         "IsRequired": true
       }
     ],

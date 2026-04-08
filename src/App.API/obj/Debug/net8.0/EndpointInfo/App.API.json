@@ -24,17 +24,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Category"
+                "$ref": "#/components/schemas/CategoryDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/Category"
+                "$ref": "#/components/schemas/CategoryDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/Category"
+                "$ref": "#/components/schemas/CategoryDto"
               }
             }
           }
@@ -63,17 +63,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Category"
+                "$ref": "#/components/schemas/CategoryDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/Category"
+                "$ref": "#/components/schemas/CategoryDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/Category"
+                "$ref": "#/components/schemas/CategoryDto"
               }
             }
           }
@@ -374,39 +374,9 @@
   },
   "components": {
     "schemas": {
-      "Category": {
+      "CategoryDto": {
         "type": "object",
         "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "createOn": {
-            "type": "string",
-            "format": "date-time",
-            "nullable": true
-          },
-          "createById": {
-            "type": "string",
-            "format": "uuid",
-            "nullable": true
-          },
-          "updateOn": {
-            "type": "string",
-            "format": "date-time",
-            "nullable": true
-          },
-          "updateById": {
-            "type": "string",
-            "format": "uuid",
-            "nullable": true
-          },
-          "isDeleted": {
-            "type": "boolean"
-          },
-          "isActive": {
-            "type": "boolean"
-          },
           "name": {
             "type": "string",
             "nullable": true
