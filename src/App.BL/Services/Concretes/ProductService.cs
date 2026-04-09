@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using App.BL.DTOs;
+using App.BL.Exceptions;
 using App.BL.Services.Interfaces;
 using App.Core.Entities;
 using App.DAL.Repositories.Interfaces;
@@ -13,14 +14,20 @@ namespace App.BL.Services.Concretes
     public class ProductService : IProductService
     {
         private readonly IRepostory<Product> _repostory;
-        public ProductService(IRepostory<Product> repostory)
+        private readonly IRepostory<Category> _category_repostory;
+        public ProductService(IRepostory<Product> repostory, IRepostory<Category> category_repostory)
         {
             _repostory = repostory;
+            _category_repostory = category_repostory;
 
 
         }
         public void CreateProduct(ProductDto productdto)
         {
+            if (_category_repostory.GetById(productdto.CategoryId) is  null)
+            {
+                throw new ValidationException<Product>("Categoriya tapilmadi");
+            }
             var product = new Product
             {
                 Id = Guid.NewGuid(),
@@ -43,7 +50,7 @@ namespace App.BL.Services.Concretes
             var model = _repostory.GetById(id);
             if (model is null)
             {
-                throw new Exception();
+                throw new NotFoundException<Product>();
             }
             _repostory.Delete(model);
         }
@@ -66,6 +73,10 @@ namespace App.BL.Services.Concretes
         public ProductDto GetProductById(Guid id)
         {
             var product = _repostory.GetById(id);
+            if (product is null)
+            {
+                throw new NotFoundException<Product>();
+            }
             return new ProductDto
             {
                 Title = product.Title,
@@ -81,7 +92,7 @@ namespace App.BL.Services.Concretes
             var model = _repostory.GetById(id);
             if (model is null)
             {
-                throw new Exception();
+                throw new NotFoundException<Product>();
             }
             model.About = product.About;
             model.CategoryId = product.CategoryId;

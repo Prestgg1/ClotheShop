@@ -11,6 +11,6 @@ public class Category : AuditableEntity
 {
 
     public string Name { get; set; } = null!;
-    public Product[]? Product {  get; set; }
+    public List<Product> Products {  get; set; }
  
 }

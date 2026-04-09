@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using App.BL.DTOs;
+using App.BL.Exceptions;
 using App.BL.Services.Interfaces;
 using App.Core.Entities;
 using App.DAL.Repositories.Interfaces;
@@ -41,7 +42,7 @@ namespace App.BL.Services.Concretes
             var model = _repostory.GetById(id);
             if (model is null)
             {
-                throw new Exception();
+                throw new NotFoundException<Category>();
             }
             _repostory.Delete(model);
 
@@ -61,6 +62,10 @@ namespace App.BL.Services.Concretes
         public CategoryDto GetCategoryById(Guid id)
         {
             var category = _repostory.GetById(id);
+            if(category is null)
+            {
+                throw new NotFoundException<Category>();
+            }
             return new CategoryDto
             {
                 Name = category.Name
@@ -72,7 +77,7 @@ namespace App.BL.Services.Concretes
             var model = _repostory.GetById(id);
             if (model is null)
             {
-                throw new Exception();
+                throw new NotFoundException<Category>();
             }
             model.Name = category.Name;
             _repostory.Save();

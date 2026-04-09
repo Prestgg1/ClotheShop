@@ -1,4 +1,4 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
@@ -10,6 +10,8 @@ using App.DAL.Repositories.Concretes;
 using App.BL.Services.Interfaces;
 using App.Core.Entities;
 using App.DAL.Repositories.Interfaces;
+using App.API.Middlewares;
+
 
 
 namespace App.API
@@ -35,6 +37,7 @@ namespace App.API
                 }
             });
 
+
             // Controllers
             builder.Services.AddControllers();
 
@@ -45,6 +48,8 @@ namespace App.API
             builder.Services.AddScoped<ICategoryService , CategoryService>();
             builder.Services.AddScoped<IRepostory<Product>, Repostory<Product>>();
             builder.Services.AddScoped<IProductService, ProductService>();
+            builder.Services.AddScoped<IRepostory<Order>, Repostory<Order>>();
+            builder.Services.AddScoped<IOrderService, OrderService>();
 
 
             // JWT Authentication
@@ -70,10 +75,33 @@ namespace App.API
             builder.Services.AddAuthorization();
 
             // Swagger
+
+
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
             var app = builder.Build();
+            // Program.cs faylında app.UseDeveloperExceptionPage() hissəsindən sonra və ya əvəzinə:
+            app.Use(async (context, next) =>
+            {
+                try
+                {
+                    await next();
+                }
+                catch (Exception ex)
+                {
+                    context.Response.ContentType = "application/json";
+
+                    context.Response.StatusCode = ex.GetType().Name.Contains("ValidationException") ? 422 : 500;
+
+                    var result = System.Text.Json.JsonSerializer.Serialize(new
+                    {
+                        error = ex.Message,
+                        status = context.Response.StatusCode
+                    });
+                    await context.Response.WriteAsync(result);
+                }
+            });
 
             if (app.Environment.IsDevelopment())
             {
@@ -81,6 +109,7 @@ namespace App.API
                 app.UseSwaggerUI();
             }
 
+            app.UseMiddleware<ExceptionHandlingMiddleware>();
             app.UseHttpsRedirection();
             app.UseAuthentication();
             app.UseAuthorization();
