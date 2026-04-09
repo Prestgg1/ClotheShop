@@ -13,6 +13,7 @@ namespace App.DAL.Repositories.Concretes
 {
     public class UserRepository:IUserRepository
     {
+
         private readonly AppDbContext _context;
 
         public UserRepository(AppDbContext context)
@@ -20,9 +21,9 @@ namespace App.DAL.Repositories.Concretes
             _context = context;
         }
 
-        public async Task<User> GetByUsernameAsync(string username)
+        public async Task<List<User>> GetAllAsync()
         {
-            return await _context.Users.FirstOrDefaultAsync(x => x.Username == username);
+            return await _context.Users.ToListAsync();
         }
 
         public async Task AddAsync(User user)
@@ -31,10 +32,33 @@ namespace App.DAL.Repositories.Concretes
             await _context.SaveChangesAsync();
         }
 
-        public async Task<bool> IsExistAsync(string username)
+        public async Task<User> GetByUsernameAsync(string username)
         {
-            return await _context.Users.AnyAsync(x => x.Username == username);
+            return await _context.Users
+                .FirstOrDefaultAsync(x => x.Username == username);
         }
 
+        public async Task<User> GetByIdAsync(Guid id)
+        {
+            return await _context.Users
+                .FirstOrDefaultAsync(x => x.Id == id);
+        }
+
+        public async Task UpdateAsync(User user)
+        {
+            _context.Users.Update(user);
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task<User> GetByEmailAsync(string email)
+        {
+            return await _context.Users
+                .FirstOrDefaultAsync(x => x.Email.ToLower() == email.ToLower());
+        }
+        public async Task DeleteAsync(User user)
+        {
+            _context.Users.Remove(user);
+            await _context.SaveChangesAsync();
+        }
     }
 }
