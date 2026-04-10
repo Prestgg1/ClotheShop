@@ -3,3 +3,5 @@ obj/
 bin/
 Migrations/
 *.db
+clotheshop_dev.db-shm
+clotheshop_dev.db-wal
