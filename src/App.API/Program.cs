@@ -7,7 +7,7 @@ using App.BL.Services.Abstracts;
 using App.BL.Services.Concretes;
 using App.DAL.Repositories.Abstracts;
 using App.DAL.Repositories.Concretes;
-using App.BL.Services.Interfaces;
+
 using App.Core.Entities;
 using App.DAL.Repostories.Interfaces;
 
@@ -40,10 +40,12 @@ namespace App.API
             // DI
             builder.Services.AddScoped<IUserRepository, UserRepository>();
             builder.Services.AddScoped<IUserService, UserService>();
-            builder.Services.AddScoped<IRepostory<Category>, Repostory<Category>>();
-            builder.Services.AddScoped<ICategoryService , CategoryService>();
-            builder.Services.AddScoped<IRepostory<Product>, Repostory<Product>>();
+
+            builder.Services.AddScoped<IProductRepository, ProductRepository>();
             builder.Services.AddScoped<IProductService, ProductService>();
+
+            builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+            builder.Services.AddScoped<ICategoryService, CategoryService>();
 
 
             // JWT Authentication
@@ -73,6 +75,7 @@ namespace App.API
             builder.Services.AddSwaggerGen();
 
             var app = builder.Build();
+
 
             if (app.Environment.IsDevelopment())
             {

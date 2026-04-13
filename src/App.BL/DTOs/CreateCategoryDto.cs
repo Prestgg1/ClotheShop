@@ -7,7 +7,7 @@ using App.Core.Entities;
 
 namespace App.BL.DTOs
 {
-    public class CategoryDto
+    public class CreateCategoryDto
     {
         public string Name { get; set; }
       
