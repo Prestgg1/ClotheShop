@@ -4,91 +4,95 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using App.BL.DTOs;
-using App.BL.Services.Interfaces;
+using App.BL.Services.Abstracts;
+
 using App.Core.Entities;
+using App.DAL.Repositories.Abstracts;
 using App.DAL.Repositories.Interfaces;
 
 namespace App.BL.Services.Concretes
 {
     public class ProductService : IProductService
     {
-        private readonly IRepostory<Product> _repostory;
-        public ProductService(IRepostory<Product> repostory)
+        private readonly IProductRepository _repo;
+
+        public ProductService(IProductRepository repo)
         {
-            _repostory = repostory;
-
-
+            _repo = repo;
         }
-        public void CreateProduct(ProductDto productdto)
+
+        public async Task<List<GetProductDto>> GetAllAsync()
+        {
+            var data = await _repo.GetAllAsync();
+
+            return data.Select(x => new GetProductDto
+            {
+                Id = x.Id,
+                Name = x.Name,
+                Price = x.Price,
+                Stock = x.Stock,
+                About = x.About,
+                CategoryName = x.Category?.Name
+            }).ToList();
+        }
+
+        public async Task<GetProductDetailDto> GetByIdAsync(Guid id)
+        {
+            var x = await _repo.GetByIdAsync(id);
+
+            if (x == null) throw new Exception("Product not found");
+
+            return new GetProductDetailDto
+            {
+                Id = x.Id,
+                Name = x.Name,
+                Price = x.Price,
+                Stock = x.Stock,
+                About = x.About,
+                CategoryId = x.CategoryId,
+                CategoryName = x.Category?.Name
+            };
+        }
+
+        public async Task CreateAsync(CreateProductDto dto)
         {
             var product = new Product
             {
-                Id = Guid.NewGuid(),
-                Title = productdto.Title,
-                Stock = productdto.Stock,
-                Price = productdto.Price,
-                About = productdto.About,
-                CategoryId = productdto.CategoryId,
-                CreateOn = DateTime.Now,
-                UpdateOn = DateTime.Now,
-                IsActive = true,
-                IsDeleted = false
+                Name = dto.Name,
+                Price = dto.Price,
+                Stock = dto.Stock,
+                About = dto.About,
+                CategoryId = dto.CategoryId
             };
-            _repostory.Create(product);
-            _repostory.Save();
+
+            await _repo.CreateAsync(product);
+            await _repo.SaveAsync();
         }
 
-        public void DeleteProduct(Guid id)
+        public async Task UpdateAsync(Guid id, UpdateProductDto dto)
         {
-            var model = _repostory.GetById(id);
-            if (model is null)
-            {
-                throw new Exception();
-            }
-            _repostory.Delete(model);
+            var product = await _repo.GetByIdAsync(id);
+
+            if (product == null) throw new Exception("Product not found");
+
+            product.Name = dto.Name;
+            product.Price = dto.Price;
+            product.Stock = dto.Stock;
+            product.About = dto.About;
+            product.CategoryId = dto.CategoryId;
+
+            await _repo.UpdateAsync(product);
+            await _repo.SaveAsync();
         }
 
-        public List<ProductDto> GetProducts()
+        public async Task DeleteAsync(Guid id)
         {
-            var categories = _repostory.GetAll().ToList();
-            return categories.Select(c => new ProductDto
-            {
-                Title = c.Title,
-                Stock = c.Stock,
-                Price = c.Price,
-                About = c.About,
-                CategoryId = c.CategoryId
-                
-              
-            }).ToList(); ;
-        }
+            var product = await _repo.GetByIdAsync(id);
 
-        public ProductDto GetProductById(Guid id)
-        {
-            var product = _repostory.GetById(id);
-            return new ProductDto
-            {
-                Title = product.Title,
-                Stock = product.Stock,
-                Price = product.Price,
-                About = product.About,
-                CategoryId = product.CategoryId
-            };
-        }
+            if (product == null) throw new Exception("Product not found");
 
-        public void UpdateProduct(Guid id, ProductDto product)
-        {
-            var model = _repostory.GetById(id);
-            if (model is null)
-            {
-                throw new Exception();
-            }
-            model.About = product.About;
-            model.CategoryId = product.CategoryId;
-            model.Stock = product.Stock;
-            model.Price = product.Price;
-            model.Stock=product.Stock;
-            _repostory.Save();
+            await _repo.DeleteAsync(product);
+            await _repo.SaveAsync();
         }
     }
 }

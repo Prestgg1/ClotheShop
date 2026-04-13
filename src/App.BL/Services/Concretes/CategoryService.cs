@@ -4,78 +4,71 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using App.BL.DTOs;
-using App.BL.Services.Interfaces;
+using App.BL.Services.Abstracts;
 using App.Core.Entities;
-using App.DAL.Repostories.Interfaces;
+using App.DAL.Repositories.Abstracts;
 
 namespace App.BL.Services.Concretes
 {
     public class CategoryService:ICategoryService
     {
-        private readonly IRepostory<Category> _repostory;
-        public CategoryService(IRepostory<Category> repostory)
+        private readonly ICategoryRepository _repo;
+
+        public CategoryService(ICategoryRepository repo)
         {
-            _repostory = repostory;
-
-
+            _repo = repo;
         }
 
-        public void CreateCategory(CategoryDto categoryDto)
+        public async Task<List<GetCategoryDto>> GetAllAsync()
+        {
+            var data = await _repo.GetAllAsync();
+
+            return data.Select(x => new GetCategoryDto
+            {
+                Id = x.Id,
+                Name = x.Name
+            }).ToList();
+        }
+
+        public async Task<GetCategoryDto> GetByIdAsync(Guid id)
+        {
+            var x = await _repo.GetByIdAsync(id);
+            if (x == null) return null;
+
+            return new GetCategoryDto
+            {
+                Id = x.Id,
+                Name = x.Name
+            };
+        }
+
+        public async Task CreateAsync(CreateCategoryDto dto)
         {
             var category = new Category
             {
                 Id = Guid.NewGuid(),
-                Name = categoryDto.Name,
-                CreateOn = DateTime.Now,
-                UpdateOn = DateTime.Now,
-                IsActive = true,
-                IsDeleted = false
+                Name = dto.Name
             };
-            _repostory.Create(category);
-            _repostory.Save();
+
+            await _repo.CreateAsync(category);
         }
 
-        public void DeleteCategory(Guid id)
+        public async Task UpdateAsync(Guid id, UpdateCategoryDto dto)
         {
-            var model = _repostory.GetById(id);
-            if (model is null)
-            {
-                throw new Exception();
-            }
-            _repostory.Delete(model);
+            var category = await _repo.GetByIdAsync(id);
+            if (category == null) return;
 
-            _repostory.Save();
+            category.Name = dto.Name;
 
+            await _repo.UpdateAsync(category);
         }
 
-        public List<CategoryDto> GetCategories()
+        public async Task DeleteAsync(Guid id)
         {
-            var categories = _repostory.GetAll().ToList();
-            return categories.Select(c => new CategoryDto
-            {
-                Name = c.Name
-            }).ToList(); ;
-        }
+            var category = await _repo.GetByIdAsync(id);
+            if (category == null) return;
 
-        public CategoryDto GetCategoryById(Guid id)
-        {
-            var category = _repostory.GetById(id);
-            return new CategoryDto
-            {
-                Name = category.Name
-            };
+            await _repo.DeleteAsync(category);
         }
-
-        public void UpdateCategory(Guid id, CategoryDto category)
-        {
-            var model = _repostory.GetById(id);
-            if (model is null)
-            {
-                throw new Exception();
-            }
-            model.Name = category.Name;
-            _repostory.Save();
-        }
-      
     }
 }
