@@ -11,20 +11,21 @@ public class UserService : IUserService
 {
     private readonly IUserRepository _repo;
 
-    public UserService(IUserRepository repo)
+    private readonly IUserSessionRepository _sessionRepo;
+
+    public UserService(IUserRepository repo, IUserSessionRepository sessionRepo)
     {
         _repo = repo;
+        _sessionRepo = sessionRepo;
     }
 
     // ✅ REGISTER
     public async Task RegisterAsync(RegisterDto dto)
     {
-        // Username yoxla
         var existUser = await _repo.GetByUsernameAsync(dto.Username);
         if (existUser != null)
             throw new Exception("Username already exists");
 
-        // Email yoxla
         var existEmail = await _repo.GetByEmailAsync(dto.Email);
         if (existEmail != null)
             throw new Exception("Email already exists");
@@ -47,25 +48,39 @@ public class UserService : IUserService
         }
         catch (Exception ex)
         {
-            // REAL DB ERROR-u göstərir
             throw new Exception(ex.InnerException?.Message ?? ex.Message);
         }
     }
 
     // ✅ LOGIN
-    public async Task<User> LoginAsync(LoginDto dto)
+    public async Task<UserSession> LoginAsync(LoginDto dto, string userAgent, string ipAddress)
     {
-        var user = await _repo.GetByUsernameAsync(dto.Username);
+        var user = await _repo.GetByEmailAsync(dto.Email);
 
         if (user == null)
-            throw new Exception("User not found");
+            throw new Exception("İstifadəçi tapılmadı.");
 
         bool check = BCrypt.Net.BCrypt.Verify(dto.Password, user.PasswordHash);
 
         if (!check)
-            throw new Exception("Wrong password");
+            throw new Exception("Şifrə yanlışdır.");
 
-        return user;
+        // Yeni sessiya yaradırıq
+        var session = new UserSession
+        {
+            Id = Guid.NewGuid(),
+            UserId = user.Id,
+            CreatedAt = DateTime.UtcNow,
+            ExpiresAt = DateTime.UtcNow.AddDays(7), // 7 günlük sessiya
+            UserAgent = userAgent,
+            IpAddress = ipAddress
+        };
+
+        // Sessiyanı bazaya yazırıq (Repository vasitəsilə)
+        await _sessionRepo.CreateAsync(session);
+        await _sessionRepo.SaveAsync();
+
+        return session;
     }
 
     // ✅ UPDATE

@@ -41,26 +41,30 @@ namespace App.API.Controllers
 
         // ✅ LOGIN
         [HttpPost("login")]
-        public async Task<IActionResult> Login(LoginDto dto)
+        public async Task<IActionResult> Login([FromBody] LoginDto dto)
         {
             try
             {
-                var user = await _service.LoginAsync(dto);
+                string userAgent = Request.Headers["User-Agent"].ToString();
+                string ipAddress = HttpContext.Connection.RemoteIpAddress?.ToString();
 
-                return Ok(new
+                var session = await _service.LoginAsync(dto, userAgent, ipAddress);
+
+                var cookieOptions = new CookieOptions
                 {
-                    id = user.Id,
-                    username = user.Username,
-                    email = user.Email,
-                    role = user.Role.ToString() // 🔥 Admin/User görmək üçün
-                });
+                    HttpOnly = true,    // JavaScript tərəfindən oxuna bilməz (Təhlükəsizlik üçün)
+                    Secure = true,      // Yalnız HTTPS üzərindən göndərilir
+                    SameSite = SameSiteMode.None, // CSRF hücumlarından qorunmaq üçün
+                    Expires = session.ExpiresAt
+                };
+
+                Response.Cookies.Append("SessionId", session.Id.ToString(), cookieOptions);
+
+                return Ok(new { message = "Giriş uğurludur" });
             }
             catch (Exception ex)
             {
-                return BadRequest(new
-                {
-                    error = ex.Message
-                });
+                return BadRequest(ex.Message);
             }
         }
 
