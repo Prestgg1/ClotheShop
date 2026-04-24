@@ -1,4 +1,4 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
@@ -7,7 +7,6 @@ using App.BL.Services.Abstracts;
 using App.BL.Services.Concretes;
 using App.DAL.Repositories.Abstracts;
 using App.DAL.Repositories.Concretes;
-
 using App.Core.Entities;
 using App.DAL.Repostories.Interfaces;
 
@@ -19,36 +18,36 @@ namespace App.API
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Environment-based DbContext
+            // --- SERVICES (builder.Services) ---
+
+            // 1. CORS Konfiqurasiyası
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("AllowAll", policy =>
+                {
+                    policy.WithOrigins("http://localhost:3000", "http://localhost:5173")
+                          .AllowAnyMethod()
+                          .AllowAnyHeader()
+                          .AllowCredentials();
+                });
+            });
+
+            // 2. DbContext
             var connectionString = builder.Configuration.GetConnectionString("Default");
-            
             builder.Services.AddDbContext<AppDbContext>(options =>
             {
                 if (builder.Environment.IsDevelopment())
-                {
-                    options.UseSqlite(connectionString); // Dev = SQLite
-                }
+                    options.UseSqlite(connectionString);
                 else
-                {
-                    options.UseNpgsql(connectionString); // Prod = PostgreSQL
-                }
+                    options.UseNpgsql(connectionString);
             });
 
-            // Controllers
-            builder.Services.AddControllers();
+            // 3. JWT Authentication (Bunu builder.Build()-dən əvvəl yazmalısınız!)
+            var jwtKey = builder.Configuration["Jwt:Key"];
+            if (string.IsNullOrEmpty(jwtKey)) throw new Exception("JWT Key is missing!");
 
-            // DI
-            builder.Services.AddScoped<IUserRepository, UserRepository>();
-            builder.Services.AddScoped<IUserService, UserService>();
+            var key = Encoding.UTF8.GetBytes(jwtKey);
 
-            builder.Services.AddScoped<IProductRepository, ProductRepository>();
-            builder.Services.AddScoped<IProductService, ProductService>();
-
-            builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
-            builder.Services.AddScoped<ICategoryService, CategoryService>();
-
-
-            // JWT Authentication
             builder.Services.AddAuthentication(options =>
             {
                 options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -56,8 +55,6 @@ namespace App.API
             })
             .AddJwtBearer(options =>
             {
-                var key = Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]);
-
                 options.TokenValidationParameters = new TokenValidationParameters
                 {
                     ValidateIssuer = false,
@@ -69,13 +66,21 @@ namespace App.API
             });
 
             builder.Services.AddAuthorization();
-
-            // Swagger
+            builder.Services.AddControllers();
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
-            var app = builder.Build();
+            builder.Services.AddScoped<IUserRepository, UserRepository>();
+            builder.Services.AddScoped<IUserService, UserService>();
+            builder.Services.AddScoped<IProductRepository, ProductRepository>();
+            builder.Services.AddScoped<IProductService, ProductService>();
+            builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+            builder.Services.AddScoped<ICategoryService, CategoryService>();
+            builder.Services.AddScoped<IUserSessionRepository, UserSessionRepository>();
 
+            // --- MIDDLEWARES (app.Use...) ---
+
+            var app = builder.Build();
 
             if (app.Environment.IsDevelopment())
             {
@@ -83,7 +88,13 @@ namespace App.API
                 app.UseSwaggerUI();
             }
 
+            // Ardıcıllıq ÇOX önəmlidir:
             app.UseHttpsRedirection();
+
+            // 1. CORS həmişə Authentication-dan əvvəl gəlməlidir
+            app.UseCors("AllowAll");
+
+            // 2. Auth hissəsi
             app.UseAuthentication();
             app.UseAuthorization();
 

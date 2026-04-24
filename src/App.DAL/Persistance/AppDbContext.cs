@@ -23,5 +23,7 @@ namespace App.DAL.Persistance
         public DbSet<Category> Categories { get; set; } = null!; // Category entity
         public DbSet<Order> Orders { get; set; } = null!;        
 
+        public DbSet<UserSession> UserSessions {  get; set; } = null!;
+
     }
 }
