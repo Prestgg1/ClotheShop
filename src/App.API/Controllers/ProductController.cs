@@ -1,4 +1,5 @@
-﻿using App.BL.DTOs;
+﻿using App.API.Helpers;
+using App.BL.DTOs;
 using App.BL.Services.Abstracts;
 using App.Core.Entities;
 using Microsoft.AspNetCore.Http;
@@ -11,12 +12,12 @@ namespace App.API.Controllers
     public class ProductController : ControllerBase
     {
         private readonly IProductService _service;
-        private readonly IFileService _fileService;
 
-        public ProductController(IProductService service,IFileService fileService)
+
+        public ProductController(IProductService service)
         {
             _service = service;
-            _fileService = fileService;
+          
         }
 
         [HttpGet]
@@ -37,14 +38,17 @@ namespace App.API.Controllers
         public async Task<IActionResult> Create([FromForm] CreateProductDto dto)
         {
 
-            // 3. Repozitoridən istifadə edərək bazaya yaz
+           
+
+         
             await _service.CreateAsync(dto);
-            
-            return Ok("Product created");
+
+            return Ok();
+
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(Guid id, UpdateProductDto dto)
+        public async Task<IActionResult> Update(Guid id, [FromForm]UpdateProductDto dto)
         {
             await _service.UpdateAsync(id, dto);
             return Ok("Product updated");

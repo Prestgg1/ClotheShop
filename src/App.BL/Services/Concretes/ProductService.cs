@@ -8,19 +8,20 @@ using App.BL.Services.Abstracts;
 
 using App.Core.Entities;
 using App.DAL.Repositories.Abstracts;
-using App.DAL.Repositories.Interfaces;
+using App.API.Helpers;
+
 
 namespace App.BL.Services.Concretes
 {
-    public class ProductService : IProductService
+    public class ProductService : IProductService 
     {
         private readonly IProductRepository _repo;
-        private readonly IFileService _fileService;
+  
 
-        public ProductService(IProductRepository repo, IFileService fileService)
+        public ProductService(IProductRepository repo)
         {
             _repo = repo;
-            _fileService = fileService;
+
         }
 
         public async Task<List<GetProductDto>> GetAllAsync()
@@ -58,18 +59,19 @@ namespace App.BL.Services.Concretes
 
         public async Task CreateAsync(CreateProductDto dto)
         {
-            string fileName = await _fileService.UploadFileAsync(dto.ImgUrl, "products");
+            string rootPath = Directory.GetCurrentDirectory() + "/wwwroot";
 
+            string fileName = await FileManager.UploadAsync(dto.ImgUrl, rootPath);
             var product = new Product
             {
                 Name = dto.Name,
                 Price = dto.Price,
-                Stock = dto.Stock,
-                About = dto.About,
-                ImgUrl= fileName,
-                CategoryId = dto.CategoryId
-            };
+                ImgUrl = fileName,
+                About=dto.About,
+                CategoryId = dto.CategoryId,
+                Stock=dto.Stock,
 
+            };
             await _repo.CreateAsync(product);
             await _repo.SaveAsync();
         }
@@ -79,6 +81,21 @@ namespace App.BL.Services.Concretes
             var product = await _repo.GetByIdAsync(id);
 
             if (product == null) throw new Exception("Product not found");
+            
+
+            string rootPath = Directory.GetCurrentDirectory() + "/wwwroot";
+
+            if (dto.ImgUrl != null)
+            {
+                // köhnə sil
+                FileManager.Delete(rootPath, product.ImgUrl);
+
+                // yenini əlavə et
+                product.ImgUrl = await FileManager.UploadAsync(dto.ImgUrl, rootPath);
+            }
+
+           
+
 
             product.Name = dto.Name;
             product.Price = dto.Price;
@@ -95,9 +112,16 @@ namespace App.BL.Services.Concretes
             var product = await _repo.GetByIdAsync(id);
 
             if (product == null) throw new Exception("Product not found");
+  
+
+            string rootPath = Directory.GetCurrentDirectory() + "/wwwroot";
+
+            FileManager.Delete(rootPath, product.ImgUrl);
 
             await _repo.DeleteAsync(product);
             await _repo.SaveAsync();
         }
+
+       
     }
 }
