@@ -11,10 +11,12 @@ namespace App.API.Controllers
     public class ProductController : ControllerBase
     {
         private readonly IProductService _service;
+        private readonly IFileService _fileService;
 
-        public ProductController(IProductService service)
+        public ProductController(IProductService service,IFileService fileService)
         {
             _service = service;
+            _fileService = fileService;
         }
 
         [HttpGet]
@@ -32,9 +34,12 @@ namespace App.API.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(CreateProductDto dto)
+        public async Task<IActionResult> Create([FromForm] CreateProductDto dto)
         {
+
+            // 3. Repozitoridən istifadə edərək bazaya yaz
             await _service.CreateAsync(dto);
+            
             return Ok("Product created");
         }
 

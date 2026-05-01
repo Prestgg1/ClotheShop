@@ -15,10 +15,12 @@ namespace App.BL.Services.Concretes
     public class ProductService : IProductService
     {
         private readonly IProductRepository _repo;
+        private readonly IFileService _fileService;
 
-        public ProductService(IProductRepository repo)
+        public ProductService(IProductRepository repo, IFileService fileService)
         {
             _repo = repo;
+            _fileService = fileService;
         }
 
         public async Task<List<GetProductDto>> GetAllAsync()
@@ -56,12 +58,15 @@ namespace App.BL.Services.Concretes
 
         public async Task CreateAsync(CreateProductDto dto)
         {
+            string fileName = await _fileService.UploadFileAsync(dto.ImgUrl, "products");
+
             var product = new Product
             {
                 Name = dto.Name,
                 Price = dto.Price,
                 Stock = dto.Stock,
                 About = dto.About,
+                ImgUrl= fileName,
                 CategoryId = dto.CategoryId
             };
 

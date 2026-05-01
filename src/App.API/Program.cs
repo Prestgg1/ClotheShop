@@ -23,13 +23,13 @@ namespace App.API
             // 1. CORS Konfiqurasiyası
             builder.Services.AddCors(options =>
             {
-                options.AddPolicy("AllowAll", policy =>
-                {
-                    policy.WithOrigins("http://localhost:3000", "http://localhost:5173")
-                          .AllowAnyMethod()
-                          .AllowAnyHeader()
-                          .AllowCredentials();
-                });
+                options.AddPolicy("AllowAll",
+                     policy =>
+                    {
+                        policy.WithOrigins("http://localhost:3000", "http://localhost:5173")
+                              .AllowAnyMethod()
+                              .AllowAnyHeader();
+                    });
             });
 
             // 2. DbContext
@@ -77,6 +77,7 @@ namespace App.API
             builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
             builder.Services.AddScoped<ICategoryService, CategoryService>();
             builder.Services.AddScoped<IUserSessionRepository, UserSessionRepository>();
+            builder.Services.AddScoped<IFileService, FileService>();
 
             // --- MIDDLEWARES (app.Use...) ---
 

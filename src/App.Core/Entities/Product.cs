@@ -14,8 +14,10 @@ public class Product:AuditableEntity
     public decimal Price { get; set; }
     public int Stock { get; set; }
     public string About { get; set; }
+    public string ImgUrl { get; set; }
 
     public Guid CategoryId { get; set; }
     public Category Category { get; set; }
 
+ 
 }
